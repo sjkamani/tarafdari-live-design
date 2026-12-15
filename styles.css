@@ -1,8 +1,25 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --color-primary: #ff8b00;
+  --color-natural-600: #37393b;
+  --color-natural-700: #21262e;
+  --color-dark-natural-0: white;
+  --color-natural-20: #f3f4f6;
+  --color-dark-natural-400: #37393b;
+}
+@font-face {font-family: IRANSansX;src: local("IRANSansXV"),local("IRANSansXFaNum"),local("IRANSansX");font-weight:100 950;font-display:swap}
+header .container {width:100%;margin-inline:auto;max-width:1240px}
+header button,footer button,nav button {cursor:pointer}
+header [data-open],header [data-open]>div {visibility:visible!important;pointer-events:auto!important;opacity:1!important;translate:0!important;transform:none!important}
+header [data-open].grid {grid-template-rows:1fr}
+@media(max-width:767px){body{padding-top:64px;padding-bottom:60px}}
+@media(min-width:768px){header>nav.fixed{display:none}}
 :root {
   font-family: IRANSansX, "Tahoma", "Arial", sans-serif;
   color: #21262e;
   background: #f3f4f6;
-  font-synthesis: none;
+  font-synthesis: auto;
   --page: #f3f4f6;
   --surface: #fff;
   --text: #21262e;
@@ -26,15 +43,9 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--text); min-width: 280px; }
-button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+.live-main button { font-family: inherit; cursor: pointer; }
 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.site-header { background: var(--surface); border-bottom: 1px solid var(--border); }
-.header-inner { max-width: 1200px; height: 60px; padding: 0 20px; margin: auto; display: flex; align-items: center; gap: 30px; }
-.brand { display: flex; align-items: center; gap: 8px; font-size: 19px; }
-.brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #ff8b00; color: #fff; font-weight: bold; }
-.nav-active { color: var(--accent); font-size: 14px; font-weight: bold; }
-.theme-btn { margin-inline-start: auto; font-size: 22px; width: 38px; height: 38px; border-radius: 50%; background: var(--score); }
-.live-main { min-height: calc(100dvh - 60px); padding: 40px 16px; }
+.live-main { min-height: calc(100dvh - 108px); padding: 40px 16px; }
 .live-content { width: 100%; max-width: 720px; margin: auto; }
 .section-title, .group-title { border-right: 2px solid var(--accent); padding-right: 8px; }
 .section-title { font-size: 20px; line-height: 28px; margin: 0 0 24px; }

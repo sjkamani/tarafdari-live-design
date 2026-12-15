@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { competitions, formatDay, getFixtures, kickoffTime, shiftDay, tehranDay } from "./data.js";
 import "./styles.css";
+import {createRoot} from "react-dom/client";
+import {installShell} from "./shell.js";
 
 const statusNames = { live: "زنده", scheduled: "شروع نشده", finished: "پایان بازی", cancelled: "لغو شده" };
 const persianParts = new Intl.DateTimeFormat("en-US-u-ca-persian", {
@@ -84,6 +86,7 @@ export default function App() {
   const [onlyLive, setOnlyLive] = useState(false);
   const [calendar, setCalendar] = useState(false);
   const [dark, setDark] = useState(() => localStorage.getItem("theme") === "dark");
+  useEffect(() => installShell(() => setDark(d => !d)), []);
   const [updated, setUpdated] = useState(() => new Date());
   const [loading, setLoading] = useState(false);
   const demo = new URLSearchParams(location.search).get("demo");
@@ -109,13 +112,6 @@ export default function App() {
   }, [day, today, onlyLive, demo]);
   const retry = () => { setLoading(true); window.setTimeout(() => { setUpdated(new Date()); setLoading(false); }, 300); };
   return <>
-    <header className="site-header">
-      <div className="header-inner">
-        <div className="brand"><span className="brand-mark">ت</span><strong>طرفداری</strong></div>
-        <nav aria-label="ناوبری"><span className="nav-active">نتایج زنده</span></nav>
-        <button className="theme-btn" onClick={() => setDark(!dark)} aria-label={dark ? "حالت روشن" : "حالت تاریک"}>{dark ? "☀" : "☾"}</button>
-      </div>
-    </header>
     <main className="live-main">
       <div className="live-content">
         <h1 className="section-title">نتایج زنده</h1>
@@ -148,3 +144,5 @@ export default function App() {
     </main>
   </>;
 }
+
+createRoot(document.getElementById("root")).render(<App />);
